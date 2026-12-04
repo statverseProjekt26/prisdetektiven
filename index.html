@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISDETEKTIVEN – Find den rigtige pris</title>
+<style>
+:root{--ink:#20352c;--green:#315b45;--mint:#e7eee6;--paper:#f7f5ef;--line:#deded3;--muted:#68756d;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{border-bottom:1px solid var(--line);background:#fbfaf6}.nav{max-width:1080px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--green)}nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:14px}
+main{max-width:1080px;margin:54px auto;padding:0 24px}.eyebrow{font-size:12px;letter-spacing:.15em;color:var(--green);font-weight:bold}h1{font: bold clamp(38px,6vw,66px)/1.03 Georgia,serif;max-width:760px;margin:14px 0} .intro{color:var(--muted);max-width:650px;font-size:18px}
+.searchbox{margin:34px 0 18px;background:var(--white);border:1px solid var(--line);padding:18px;border-radius:10px;display:grid;grid-template-columns:1fr auto;gap:10px}.searchbox input{min-width:0;border:0;outline:0;font-size:17px;padding:12px}.searchbox button,.btn{border:0;background:var(--green);color:white;padding:13px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
+.hint{font-size:12px;color:var(--muted)}.demo{margin-top:42px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:12px}.sectionhead h2{font: bold 28px Georgia,serif;margin:0}.tag{font-size:11px;color:#7a5a22;background:#f4ead2;padding:5px 9px;border-radius:20px}
+.result{display:none;margin-top:22px;background:white;border:1px solid var(--line);border-radius:10px;padding:22px}.result h2{font: bold 30px Georgia,serif;margin:0 0 5px}.verdict{display:inline-block;background:var(--mint);color:var(--green);padding:6px 10px;border-radius:4px;font-weight:bold;margin:10px 0 18px}.prices{width:100%;border-collapse:collapse}.prices th,.prices td{text-align:left;padding:13px 10px;border-top:1px solid var(--line)}.prices th{font-size:12px;color:var(--muted)}.price{font-weight:bold}.disclaimer{font-size:12px;color:var(--muted);margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.card{background:white;border:1px solid var(--line);padding:18px;border-radius:8px}.card h3{font: bold 20px Georgia,serif;margin:0 0 8px}.card p{color:var(--muted);font-size:14px;margin:0 0 12px}.card strong{font-size:20px}
+footer{max-width:1080px;margin:70px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column}nav a{margin:0 16px 0 0}.searchbox{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">⌕ <span>PRISDETEKTIVEN</span></div><nav><a href="#soeg">Søg priser</a><a href="#saadan">Sådan virker det</a></nav></div></header>
+<main>
+<div class="eyebrow">PRISGUIDE · SAMMENLIGNING · KØBSHJÆLP</div>
+<h1>Find ud af, om prisen er god.</h1>
+<p class="intro">Søg efter et produkt, sammenlign priser og få hjælp til at vurdere, om du bør købe nu eller vente.</p>
+<div id="soeg" class="searchbox"><input id="query" placeholder="Hvad leder du efter? Fx AirPods Pro 2" aria-label="Søg efter produkt"><button onclick="search()">Undersøg pris</button></div>
+<div class="hint">Prøv fx: AirPods Pro 2, Sony WH-1000XM5 eller Philips Airfryer XXL.</div>
+<section id="result" class="result" aria-live="polite"></section>
+<section class="demo">
+<div class="sectionhead"><h2>Populære produkter</h2><span class="tag">Eksempeldata – ikke livepriser</span></div>
+<div class="cards">
+<article class="card"><h3>Apple AirPods Pro 2</h3><p>Trådløse høretelefoner med støjreduktion</p><strong>Fra 1.499 kr.</strong></article>
+<article class="card"><h3>Sony WH-1000XM5</h3><p>Trådløse over-ear høretelefoner</p><strong>Fra 2.099 kr.</strong></article>
+<article class="card"><h3>Philips Airfryer XXL</h3><p>Airfryer til større portioner</p><strong>Fra 1.299 kr.</strong></article>
+</div>
+</section>
+<section id="saadan" class="demo"><div class="sectionhead"><h2>Sådan virker det</h2></div><p class="intro">Vi samler produktinformation og priser, sammenligner butikker og hjælper dig med at vurdere tilbuddet. Når rigtige datakilder er tilsluttet, kan prisoversigten opdateres automatisk.</p></section>
+</main>
+<footer>PRISDETEKTIVEN · En uafhængig prisguide under udvikling. Priserne på denne demonstrationsside er fiktive.</footer>
+<script>
+const catalog=[
+{name:"Apple AirPods Pro 2",keys:["airpods","airpods pro","apple"],verdict:"Vent",prices:[["Proshop","1.499 kr."],["Elgiganten","1.599 kr."],["POWER","1.649 kr."]]},
+{name:"Sony WH-1000XM5",keys:["sony","wh-1000xm5"],verdict:"God pris",prices:[["Proshop","2.099 kr."],["Elgiganten","2.299 kr."],["POWER","2.399 kr."]]},
+{name:"Philips Airfryer XXL",keys:["philips","airfryer"],verdict:"God pris",prices:[["Proshop","1.299 kr."],["Elgiganten","1.399 kr."],["POWER","1.499 kr."]]}
+];
+function search(){const q=document.getElementById("query").value.trim().toLowerCase();const box=document.getElementById("result");if(!q){box.style.display="block";box.innerHTML="<p>Skriv et produktnavn i søgefeltet først.</p>";return}
+const item=catalog.find(p=>p.keys.some(k=>q.includes(k))||p.name.toLowerCase().includes(q)||q.includes(p.name.toLowerCase()));
+if(!item){box.style.display="block";box.innerHTML=`<h2>Vi har ikke fundet “${escapeHtml(q)}” endnu</h2><p>Prøv et andet produktnavn. Denne prototype bruger foreløbig et lille udvalg af eksempelprodukter.</p>`;return}
+box.style.display="block";box.innerHTML=`<h2>${item.name}</h2><div class="verdict">${item.verdict}</div><table class="prices"><thead><tr><th>Butik</th><th>Eksempelpris</th></tr></thead><tbody>${item.prices.map(p=>`<tr><td>${p[0]}</td><td class="price">${p[1]}</td></tr>`).join("")}</tbody></table><p class="disclaimer">Bemærk: Dette er demonstrationspriser og ikke aktuelle tilbud. Der er endnu ikke forbindelse til butikkernes live-prisdata.</p>`;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+</script>
+</body></html>
